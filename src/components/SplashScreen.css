@@ -1,0 +1,178 @@
+.splash-container {
+  height: 100vh;
+  background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 50%, #0f3460 100%);
+  color: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Animated Background Elements */
+.splash-container::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  right: -10%;
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, rgba(0, 255, 76, 0.08) 0%, transparent 70%);
+  border-radius: 50%;
+  animation: pulse 20s ease-in-out infinite;
+}
+
+.splash-container::after {
+  content: '';
+  position: absolute;
+  bottom: -20%;
+  left: -5%;
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(circle, rgba(6, 182, 212, 0.05) 0%, transparent 70%);
+  border-radius: 50%;
+  animation: pulse 25s ease-in-out infinite reverse;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.1);
+    opacity: 0.8;
+  }
+}
+
+/* ROAD EFFECT */
+.road {
+  position: absolute;
+  bottom: 35%;
+  width: 200%;
+  height: 3px;
+  background: repeating-linear-gradient(
+    90deg,
+    #00ff4c,
+    #00ff4c 20px,
+    transparent 20px,
+    transparent 40px
+  );
+  opacity: 0.15;
+  animation: roadMove 1s linear infinite;
+  filter: drop-shadow(0 0 5px #00ff4c);
+}
+
+@keyframes roadMove {
+  from { transform: translateX(0); }
+  to { transform: translateX(-40px); }
+}
+
+/* CENTER CONTENT */
+.splash-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  z-index: 2;
+  animation: slideInUp 0.8s ease-out;
+}
+
+@keyframes slideInUp {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* BIKE IMAGE */
+.bike-image {
+  width: 240px;
+  animation: bikeMove 3s ease-in-out infinite;
+  filter: drop-shadow(0 0 20px rgba(0, 255, 76, 0.4));
+  transition: transform 0.3s ease;
+}
+
+.bike-image:hover {
+  filter: drop-shadow(0 0 30px rgba(0, 255, 76, 0.6));
+  transform: scale(1.05);
+}
+
+@keyframes bikeMove {
+  0% {
+    transform: translateX(-50px);
+  }
+  50% {
+    transform: translateX(50px);
+  }
+  100% {
+    transform: translateX(-50px);
+  }
+}
+
+/* TEXT */
+.signpost {
+  margin-top: 20px;
+  font-size: 20px;
+  color: #00ff4c;
+  text-shadow: 0 0 10px rgba(0, 255, 76, 0.4);
+  font-weight: 600;
+  letter-spacing: 1px;
+  animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  50% {
+    transform: translateY(-10px);
+    opacity: 0.8;
+  }
+}
+
+/* FADE IN ANIMATION */
+.fade-in {
+  animation: fadeInSplash 1.5s ease forwards;
+}
+
+@keyframes fadeInSplash {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* SPLASH BUTTON IF EXISTS */
+.splash-button {
+  margin-top: 30px;
+  padding: 14px 28px;
+  border: none;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #00ff4c 0%, #00d4aa 100%);
+  color: #0a0a0a;
+  font-weight: 700;
+  font-size: 16px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.splash-button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 25px rgba(0, 255, 76, 0.3);
+}
+
+.splash-button:active {
+  transform: translateY(0);
+}
